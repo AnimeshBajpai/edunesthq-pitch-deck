@@ -1,0 +1,53 @@
+## Problem
+Homework is often tracked as complete/incomplete, but schools miss whether it signals confidence, confusion, or fading effort.
+
+## Current Workflow
+Teachers assign homework, spot-check completion, and may log it in the ERP if time allows.
+
+## Why Existing ERP Fails
+Completion status is too shallow to guide intervention.
+
+## Solution
+Treat homework as a learning signal: identify patterns of incomplete work, mismatch with assessment outcomes, and concepts requiring lighter or stronger practice.
+
+## Workflow Diagram
+<MermaidDiagram title="Homework Intelligence workflow" code={`flowchart LR
+A[Homework assigned] --> B[Completion signal]
+B --> C[Pattern analysis]
+C --> D[Teacher / parent recommendations]
+D --> E[Follow-up action]`} />
+
+## Conceptual UI Mockups
+<Panel><div className="text-sm text-muted-foreground">Mock homework board showing completion by concept, revision overlap, and next-best follow-up.</div></Panel>
+
+## AI Decision Flow
+The engine weighs recurrence, topic alignment, and whether homework weakness matches assessment weakness to avoid noisy alerts.
+
+## Inputs
+- Homework assignment metadata
+- Submission/completion status
+- Assessment correlation
+
+## Outputs
+- Homework risk flags
+- Student nudges
+- Parent reminders
+
+## Recommendations
+Use homework signals to decide when to reduce breadth, increase scaffolding, or assign follow-up support.
+
+## Loop Closure
+Strengthens **Loop 2** and **Loop 3**.
+
+## KPIs
+- Homework completion rate
+- Correlation between homework recovery and assessment improvement
+- Follow-up action completion
+
+## Edge Cases
+- Some homework is oral or project-based
+- Completion may depend on parent availability
+- Teachers may record quality inconsistently
+
+## Future Enhancements
+Add notebook photo sampling and differentiated homework recommendations.

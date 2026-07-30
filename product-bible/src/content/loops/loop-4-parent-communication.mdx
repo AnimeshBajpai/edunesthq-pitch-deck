@@ -1,0 +1,27 @@
+<LoopDiagram
+  title="Loop 4 · Parent Communication"
+  description="assessment → insights → weekly digest → revision assigned → parent supports student → student improves → teacher updated → Loop Closed"
+  code={`flowchart LR
+    A[Assessment] --> B[Insights]
+    B --> C[Weekly digest]
+    C --> D[Revision assigned]
+    D --> E[Parent supports student]
+    E --> F[Student improves]
+    F --> G[Teacher updated]
+    G --> H[Loop Closed]`}
+  steps={["An assessment or week of classroom activity generates strengths and learning gaps.", "The parent digest translates those signals into natural-language summary and home activities.", "Revision is already assigned; the parent does not need to invent support.", "The family reinforces the focus area with small, practical actions.", "When student performance improves, the teacher sees the digest and the academic effect together."]}
+  metric="Parent digest open rate above 65% with measurable lift on supported topics."
+/>
+
+## Why this loop matters
+Assessment is only valuable if it leads to action quickly enough for the school to still intervene. This loop turns a signal into a bounded recovery cycle.
+
+## Operating notes
+- Teachers keep their current teaching style.
+- The product does the translation work between data, recommendation, communication, and measurement.
+- The loop can escalate to principal or parent only when the context warrants it.
+
+## Failure modes to watch
+- Recommendations arrive too late to influence the next teaching window.
+- Follow-up checks are not scheduled, leaving loops open indefinitely.
+- Communication happens without clear ownership of the next action.

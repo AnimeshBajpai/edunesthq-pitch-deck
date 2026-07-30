@@ -1,0 +1,99 @@
+This page walks through one end-to-end loop, written like a real day in school rather than a conceptual diagram. The question is simple: <strong>can one quiz trigger useful follow-through for teacher, student, and parent without adding workflow drag?</strong>
+
+<StageCarousel>
+  <StageCarousel.Step title="Stage 1 · Ms. Sharma builds the quiz in a guided drill-down">
+    <Panel>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start">
+        <div>
+          <p className="!mt-0"><strong>It&apos;s Tuesday morning.</strong> Ms. Sharma has ten minutes before Grade 6 Math. She knows today&apos;s check should stay tightly focused: fractions, one chapter, one section, one sub-topic, one difficulty level. She should not have to author a paper from scratch.</p>
+          <p>The product starts with a guided drill-down: <strong>Subject → Chapter → Section → Sub-topic → Difficulty.</strong> That keeps the request precise enough for the system to generate something classroom-ready instead of generic.</p>
+        </div>
+        <QuizJourneyWireframe stage="setup" />
+      </div>
+    </Panel>
+  </StageCarousel.Step>
+
+  <StageCarousel.Step title="Stage 2 · The system proposes a quiz, and she can regenerate if it feels off">
+    <Panel>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start">
+        <div>
+          <p className="!mt-0">Within seconds, the system drafts a short quiz. Ms. Sharma skims it like a teacher, not like an editor: is the level right, is the wording clean, does it match the exact lesson she just taught?</p>
+          <p>If it misses the tone, she taps <strong>Regenerate</strong>. If it works, she taps <strong>Approve &amp; Send</strong>. The product&apos;s job is not to be magically perfect on the first try; it is to make review fast enough that the teacher still uses it.</p>
+        </div>
+        <QuizJourneyWireframe stage="preview" />
+      </div>
+    </Panel>
+  </StageCarousel.Step>
+
+  <StageCarousel.Step title="Stage 3 · One approval fans the quiz out through both delivery channels">
+    <Panel>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start">
+        <div>
+          <p className="!mt-0">Ms. Sharma now chooses how the quiz goes out. In practice, that means <strong>in-app delivery</strong> for students and parents who already use the product, plus a <strong>WhatsApp distribution path</strong> for the school&apos;s existing communication habit.</p>
+          <p>The point is not channel purity. The point is reach. The teacher should be able to send once and trust the system to use the channels families already respond to.</p>
+        </div>
+        <QuizJourneyWireframe stage="distribute" />
+      </div>
+    </Panel>
+  </StageCarousel.Step>
+
+  <StageCarousel.Step title="Stage 4 · The student completes the quiz in-app, with the parent able to support nearby">
+    <Panel>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start">
+        <div>
+          <p className="!mt-0">That evening, Aarav opens the quiz at home. A parent may be sitting next to him, but the experience remains student-first: short, mobile-friendly, and easy to finish in one sitting.</p>
+          <p>This matters because completion rate is part of the product value. If the flow feels heavy, the loop breaks before the learning signal even arrives.</p>
+        </div>
+        <QuizJourneyWireframe stage="attempt" />
+      </div>
+    </Panel>
+  </StageCarousel.Step>
+
+  <StageCarousel.Step title="Stage 5 · Marks are generated instantly, and the result becomes structured signal">
+    <Panel>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start">
+        <div>
+          <p className="!mt-0">The moment Aarav submits, the system generates marks automatically and packages the result into something reusable: a score, concept-level hints, and a record that can flow into later summaries.</p>
+          <p>That is the shift from a quiz as a dead-end event to a quiz as the start of a response chain.</p>
+        </div>
+        <QuizJourneyWireframe stage="result" />
+      </div>
+    </Panel>
+  </StageCarousel.Step>
+
+  <StageCarousel.Step title="Stage 6 · The same quiz result appears in the parent's weekly digest, alongside everything else">
+    <Panel>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start">
+        <div>
+          <p className="!mt-0">By Friday, the quiz no longer needs to live as a standalone alert. It shows up in the parent&apos;s <strong>weekly digest</strong> alongside homework rhythm and a simple next-step prompt.</p>
+          <p>This keeps parent communication calm and useful. Instead of saying only “your child scored 5/10,” the digest says what happened, what it means, and what small support action helps next.</p>
+        </div>
+        <QuizJourneyWireframe stage="digest" />
+      </div>
+    </Panel>
+  </StageCarousel.Step>
+
+  <StageCarousel.Step title="Stage 7 · Ms. Sharma sees where the class struggled, not just who scored low">
+    <Panel>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start">
+        <div>
+          <p className="!mt-0">Back on the teacher side, the product rolls individual attempts into a <strong>class performance summary</strong>. The valuable question is not just “who failed?” It is “which questions and concepts did the majority of the class get wrong?”</p>
+          <p>That lets Ms. Sharma decide whether tomorrow needs a quick reteach, a revised example, or a more targeted follow-up for the lowest-performing group.</p>
+        </div>
+        <QuizJourneyWireframe stage="insights" />
+      </div>
+    </Panel>
+  </StageCarousel.Step>
+
+  <StageCarousel.Step title="Stage 8 · She targets revision only to the students who need it, and the loop closes">
+    <Panel>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start">
+        <div>
+          <p className="!mt-0">Finally, Ms. Sharma selects the below-average students and sends a <strong>revision pack</strong> only to them. This is where the product proves its value: the quiz does not end as a report; it turns into a targeted intervention.</p>
+          <p>That closes the loop. A teacher starts with one narrow instructional intention, and the system helps carry that intention through generation, distribution, completion, analysis, parent communication, and follow-up improvement.</p>
+        </div>
+        <QuizJourneyWireframe stage="revision" />
+      </div>
+    </Panel>
+  </StageCarousel.Step>
+</StageCarousel>

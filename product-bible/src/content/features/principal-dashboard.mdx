@@ -1,0 +1,55 @@
+## Problem
+Principals need to coach school performance proactively, but current reviews are backward-looking and spreadsheet-heavy.
+
+## Current Workflow
+Academic coordinators compile results, principals review them in meetings, and remedial plans are tracked loosely.
+
+## Why Existing ERP Fails
+ERPs report what happened but do not structure school-wide intervention management.
+
+## Solution
+A coaching-first dashboard combining School Health, Teacher Support, Curriculum Health, Assessment Quality, Learning Outcomes, and Intervention Tracking.
+
+## Workflow Diagram
+<MermaidDiagram title="Principal Dashboard workflow" code={`flowchart LR
+A[School data] --> B[School health dashboard]
+B --> C[Weak subjects + sections]
+C --> D[Teacher support conversations]
+D --> E[Intervention tracking]
+E --> F[Outcome review]`} />
+
+## Conceptual UI Mockups
+<PrincipalDashboardMockup />
+
+## AI Decision Flow
+The system ranks issues by student impact, persistence, section spread, and closability within the next cycle.
+
+## Inputs
+- Section and subject performance
+- Intervention completion
+- Revision success
+- Assessment quality signals
+
+## Outputs
+- School health summary
+- Teacher support priorities
+- Curriculum and assessment flags
+
+## Recommendations
+Always frame this surface around support: which teacher or HOD needs help, which class needs reteach, which assessments need redesign.
+
+## Loop Closure
+Closes **Loop 5** and influences **Loop 6**.
+
+## KPIs
+- Principal review frequency
+- Intervention completion rate
+- School-wide concept improvement
+
+## Edge Cases
+- Small schools may not want too many comparisons
+- Leadership turnover may change review rituals
+- Need guardrails around teacher privacy and fairness
+
+## Future Enhancements
+Add cross-campus benchmarking, HOD scorecards, and board-wise trend normalization.

@@ -1,0 +1,140 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 224 71% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221 83% 53%;
+  }
+
+  .dark {
+    --background: 222 47% 8%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+    --border: 217 33% 22%;
+    --input: 217 33% 22%;
+    --ring: 224 76% 58%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image: radial-gradient(circle at top left, rgba(59,130,246,0.11), transparent 36%), radial-gradient(circle at top right, rgba(168,85,247,0.10), transparent 32%);
+    min-height: 100vh;
+  }
+
+  a {
+    @apply text-primary no-underline transition-colors;
+  }
+
+  a:hover {
+    @apply text-primary/80;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/75 dark:bg-slate-950/55 backdrop-blur-xl border border-white/40 dark:border-white/10 shadow-glow;
+  }
+
+  .page-shell {
+    @apply mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .content-prose h1 {
+    @apply font-display text-4xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-5xl;
+  }
+
+  .content-prose h2 {
+    @apply mt-12 scroll-mt-28 text-2xl font-semibold tracking-tight text-slate-950 dark:text-white;
+  }
+
+  .content-prose h3 {
+    @apply mt-8 scroll-mt-28 text-xl font-semibold text-slate-900 dark:text-slate-100;
+  }
+
+  .content-prose p {
+    @apply mt-4 text-base leading-8 text-slate-700 dark:text-slate-300;
+  }
+
+  .content-prose ul {
+    @apply mt-4 list-disc space-y-3 pl-6 text-slate-700 dark:text-slate-300;
+  }
+
+  .content-prose ol {
+    @apply mt-4 list-decimal space-y-3 pl-6 text-slate-700 dark:text-slate-300;
+  }
+
+  .content-prose table {
+    @apply mt-6 w-full overflow-hidden rounded-2xl border border-border text-sm;
+  }
+
+  .content-prose thead {
+    @apply bg-slate-100/80 dark:bg-slate-900/80;
+  }
+
+  .content-prose th,
+  .content-prose td {
+    @apply border-b border-border px-4 py-3 text-left align-top;
+  }
+
+  .content-prose code {
+    @apply rounded bg-slate-100 px-1.5 py-0.5 text-sm dark:bg-slate-900;
+  }
+
+  .content-prose hr {
+    @apply my-10 border-border;
+  }
+
+  .grid-backdrop {
+    background-size: 42px 42px;
+    @apply bg-grid-light;
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+  }
+}

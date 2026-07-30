@@ -1,0 +1,62 @@
+## Problem
+Teachers know students need targeted revision, but creating concept summaries, worksheets, and follow-up questions manually is too expensive at scale.
+
+## Current Workflow
+Teachers may assign textbook exercises or generic extra work to the whole class because personalization is not feasible every week.
+
+## Why Existing ERP Fails
+ERPs track homework assignment and completion but do not create, tailor, assign, or evaluate the remedial work itself.
+
+## Solution
+An automatic pipeline: analyze assessment → find weak concepts → create personalized worksheet → create concept summary → create practice questions → assign homework → track completion → measure improvement → update dashboards. Teachers do **not** manually create revision.
+
+## Workflow Diagram
+<MermaidDiagram title="Personalized Revision workflow" code={`flowchart LR
+A[Analyze assessment] --> B[Find weak concepts]
+B --> C[Create personalized worksheet]
+C --> D[Create concept summary]
+D --> E[Create practice questions]
+E --> F[Assign homework]
+F --> G[Track completion]
+G --> H[Measure improvement]
+H --> I[Update dashboards]`} />
+
+## Conceptual UI Mockups
+<RevisionPackMockup />
+
+## AI Decision Flow
+The system groups students by concept gap, difficulty level, recency of weakness, and prior revision behavior. It then creates the minimum effective practice pack instead of a giant worksheet.
+
+## Inputs
+- Question-wise assessment data
+- Concept taxonomy
+- Student history and homework behavior
+- Grade-level curriculum context
+
+## Outputs
+- Personalized worksheet
+- Concept summary
+- Practice questions
+- Homework assignment
+- Mini reassessment suggestion
+- Dashboard updates
+
+## Recommendations
+Surface the revision as a ready-to-run pack: who receives it, why, when to follow up, and how success will be judged.
+
+## Loop Closure
+Closes **Loop 2** directly and supports **Loop 1** and **Loop 4**.
+
+## KPIs
+- Revision packs generated per week
+- Completion rate
+- Improvement after revision
+- Teacher time saved from authoring remedial work
+
+## Edge Cases
+- Students may need offline printable packs
+- Some concepts require diagrams or vernacular examples
+- Follow-up checks must stay short enough for busy class schedules
+
+## Future Enhancements
+Add adaptive difficulty, multilingual worksheets, and student choice formats such as oral practice or micro-quizzes.

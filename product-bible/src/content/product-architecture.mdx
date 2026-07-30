@@ -1,0 +1,87 @@
+<MermaidDiagram
+  title="School Intelligence Layer architecture"
+  description="A reasonable launch architecture on top of the existing ERP."
+  code={`flowchart LR
+    ERP[Existing School ERP]
+Attendance[Attendance]
+Homework[Homework]
+Assessments[Assessments]
+Portals[Teacher/Parent/Admin Portals]
+    ERP --> Attendance
+    ERP --> Homework
+    ERP --> Assessments
+    ERP --> Portals
+    Attendance --> Collect[Data Collection Layer]
+    Homework --> Collect
+    Assessments --> Collect
+    Portals --> Collect
+    Paper[Paper Capture Service] --> Collect
+    Collect --> Intelligence[AI Intelligence Layer]
+    Intelligence --> Reco[Recommendations Engine]
+    Reco --> Actions[Assignments, digests, alerts, coaching]
+    Actions --> ERPWriteback[ERP write-back + communication sync]
+    ERPWriteback --> Measure[Outcome Measurement]
+    Measure --> Intelligence`}
+/>
+
+## Architectural assumptions
+1. The school keeps its current ERP as the source of operational truth.
+2. EduNestHQ ingests ERP data through exports, APIs, scheduled pulls, or database replication depending on vendor constraints.
+3. Paper capture acts as an acceleration layer for workflows that are still offline at the point of origin.
+4. Recommendations and summaries can be written back into existing portals or sent through school-approved channels.
+5. Outcome measurement compares baseline versus follow-up performance to decide whether a loop is closed.
+
+## Read and write boundaries
+| Layer | Direction | Notes |
+| --- | --- | --- |
+| ERP ingestion | Mostly read | Attendance, homework, assessments, student roster, section hierarchy |
+| Recommendation layer | Internal compute | Converts signals into priorities and suggested actions |
+| Action layer | Controlled write-back | Homework assignments, parent digests, intervention tasks, flags |
+| Measurement layer | Read + compare | Determines whether the recommendation improved outcomes |
+
+## Stage-by-stage explanation
+<ArchitectureBlock eyebrow="Stage 1" title="Data collection">
+Structured ERP records combine with paper capture, teacher interactions, and parent engagement events so the product sees both formal and informal school signals.
+</ArchitectureBlock>
+
+<ArchitectureBlock eyebrow="Stage 2" title="Intelligence layer">
+Signals are normalized into school concepts: mastery, risk, consistency, effort, pacing, and intervention urgency. This is where noisy data becomes actionable meaning.
+</ArchitectureBlock>
+
+<ArchitectureBlock eyebrow="Stage 3" title="Recommendations">
+The product decides who needs action, what action is appropriate, and who should receive it: teacher, principal, parent, student, or admin.
+</ArchitectureBlock>
+
+<ArchitectureBlock eyebrow="Stage 4" title="Actions and write-back">
+Assignments, digests, alerts, and coaching cues flow back into the school’s existing operating channels so staff do not need a second command center.
+</ArchitectureBlock>
+
+<ArchitectureBlock eyebrow="Stage 5" title="Outcome measurement">
+Follow-up assessments, completion rates, response events, and trend shifts determine whether the intervention worked. If not, the system escalates or adapts.
+</ArchitectureBlock>
+
+## Integration design choices
+- **Loose coupling first:** launch with export/API connectors rather than requiring invasive ERP replacement.
+- **Asynchronous ingestion:** schools tolerate delayed intelligence better than fragile live integrations.
+- **Explainable recommendations:** every recommendation should list the signals that triggered it in school language.
+- **Permission-aware views:** teacher, principal, admin, parent, and student surfaces see different slices of the same intelligence graph.
+
+## Data-flow view
+<MermaidDiagram
+  title="Data flow and control surfaces"
+  code={`sequenceDiagram
+    participant T as Teacher
+    participant P as Paper Capture
+    participant E as Existing ERP
+    participant I as Intelligence Layer
+    participant C as Communication + Assignment Layer
+    participant R as Parent / Principal / Student
+    T->>P: Upload paper photo
+    P->>I: Structured data extraction
+    E->>I: Attendance, homework, assessment history
+    I->>C: Recommendations, revision, digests, alerts
+    C->>E: Write-back task status and assignments
+    C->>R: Notify relevant persona
+    E->>I: Follow-up performance signals
+    I->>C: Improvement status / escalation`}
+/>

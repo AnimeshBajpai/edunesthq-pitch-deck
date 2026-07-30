@@ -1,0 +1,35 @@
+<MermaidDiagram
+  title="Capability pipeline"
+  description="Technical enough for engineering conversation, but still outcome-oriented."
+  code={`flowchart LR
+    A[Input Sources
+attendance, homework, assessments, behaviour, participation] --> B[Normalization + concept mapping]
+    B --> C[Signal scoring + risk detection]
+    C --> D[Insight generation]
+    D --> E[Recommendation generation]
+    E --> F[Action orchestration]
+    F --> G[Outcome measurement]
+    G --> H[Learning improvement ledger]`}
+/>
+
+## Input sources
+The engine consumes attendance patterns, homework completion, assessments, behaviour signals, participation proxies, historical improvement, and parent engagement. None of these sources alone is enough; together they create an academically useful context graph.
+
+## Processing layers
+1. **Normalization:** Standardize raw school data into comparable entities: student, class, subject, concept, assignment, intervention.
+2. **Concept mapping:** Link questions, homework, and revision artifacts to curriculum concepts.
+3. **Signal scoring:** Estimate urgency, confidence, recurrence, and recoverability.
+4. **Insight generation:** Identify weak concepts, school risks, parent communication needs, and coaching opportunities.
+5. **Recommendation generation:** Decide the next best action for each persona.
+6. **Action orchestration:** Create the revision pack, digest, alert, assignment, or review task.
+7. **Outcome measurement:** Compare baseline to follow-up and store whether the loop closed.
+
+## Engineering posture
+- Modular ingestion adapters for ERP variability
+- Shared concept graph across features
+- Lightweight write-back contracts to avoid deep vendor coupling
+- Event history for every recommendation and outcome
+- Permission-aware serving layers for teachers, principals, admins, parents, and students
+
+## Product posture
+This is not a raw AI showcase. The engine exists so product surfaces can remain calm, simple, and direct.

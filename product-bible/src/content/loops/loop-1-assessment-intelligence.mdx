@@ -1,0 +1,31 @@
+<LoopDiagram
+  title="Loop 1 · Assessment Intelligence"
+  description="Quiz created → students submit → evaluated → question-wise analysis → weak concepts identified → teacher recommendations → personalized revision generated → parent informed → student completes revision → mini reassessment → improvement measured → Loop Closed"
+  code={`flowchart LR
+    A[Quiz created] --> B[Students submit]
+    B --> C[Evaluated]
+    C --> D[Question-wise analysis]
+    D --> E[Weak concepts identified]
+    E --> F[Teacher recommendations]
+    F --> G[Personalized revision generated]
+    G --> H[Parent informed]
+    H --> I[Student completes revision]
+    I --> J[Mini reassessment]
+    J --> K[Improvement measured]
+    K --> L[Loop Closed]`}
+  steps={["A classroom assessment begins as normal—paper or digital.", "After evaluation, the product analyses each question instead of stopping at total marks.", "Weak concepts and affected students are identified with confidence scoring.", "The teacher receives a recommendation rail: reteach, regroup, assign revision, or notify home.", "A personalized revision pack is created automatically and assigned as homework.", "Parents are informed through a digest that explains how to help this week.", "Students complete the revision and the teacher does not have to manually compile follow-up work.", "A mini reassessment verifies whether the concept recovered.", "Improvement is measured against the baseline and the loop closes only if the gain is visible."]}
+  metric="+12 to +18 point median gain on flagged concepts within 14 days."
+/>
+
+## Why this loop matters
+Quiz created is only valuable if it leads to action quickly enough for the school to still intervene. This loop turns a signal into a bounded recovery cycle.
+
+## Operating notes
+- Teachers keep their current teaching style.
+- The product does the translation work between data, recommendation, communication, and measurement.
+- The loop can escalate to principal or parent only when the context warrants it.
+
+## Failure modes to watch
+- Recommendations arrive too late to influence the next teaching window.
+- Follow-up checks are not scheduled, leaving loops open indefinitely.
+- Communication happens without clear ownership of the next action.

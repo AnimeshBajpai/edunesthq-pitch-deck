@@ -1,0 +1,54 @@
+## Problem
+Parents often receive marks without meaning, and by the time they hear concern from school, the child already feels pressure.
+
+## Current Workflow
+Schools send circulars, report-card snapshots, or WhatsApp notes when something is wrong.
+
+## Why Existing ERP Fails
+Communication modules broadcast updates; they do not translate learning signals into constructive support.
+
+## Solution
+A weekly learning digest with strengths, weaknesses, suggested home activities, revision assigned, progress, improvement, and upcoming focus—all in natural language.
+
+## Workflow Diagram
+<MermaidDiagram title="Parent Weekly Digest workflow" code={`flowchart LR
+A[School signals] --> B[Digest generation]
+B --> C[Parent receives strengths + support actions]
+C --> D[Home support]
+D --> E[Student progress]
+E --> F[Teacher updated]`} />
+
+## Conceptual UI Mockups
+<ParentDigestMockup />
+
+## AI Decision Flow
+The digest balances celebration and intervention, chooses one or two home actions, and avoids technical language or blame.
+
+## Inputs
+- Assessments and revision status
+- Homework consistency
+- Teacher notes and upcoming focus
+
+## Outputs
+- Weekly digest
+- Parent nudges
+- Home activity suggestions
+
+## Recommendations
+Never send parents marks alone. The digest should always answer: what went well, what needs work, what is already assigned, and how to help this week.
+
+## Loop Closure
+Closes **Loop 4** and amplifies **Loop 2**.
+
+## KPIs
+- Parent open rate
+- Home activity acknowledgement
+- Improvement after parent-supported revision
+
+## Edge Cases
+- Some households prefer local language summaries
+- Guardians may have limited digital literacy
+- The tone must avoid shame for low performance
+
+## Future Enhancements
+Add multilingual delivery, voice digest, and sibling-level household view.

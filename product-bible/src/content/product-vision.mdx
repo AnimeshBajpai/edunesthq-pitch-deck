@@ -1,0 +1,43 @@
+<MermaidDiagram
+  title="The learning improvement engine"
+  description="Teachers continue teaching exactly as they do today. The intelligence layer works in the background."
+  code={`flowchart LR
+    O[Observe] --> U[Understand]
+    U --> R[Recommend]
+    R --> A[Automate]
+    A --> M[Measure Improvement]
+    M --> O
+
+    O:::phase
+    U:::phase
+    R:::phase
+    A:::phase
+    M:::phase
+
+    classDef phase fill:#dbeafe,stroke:#2563eb,color:#0f172a;`}
+/>
+
+## Observe
+The product ingests signals the school already produces: attendance, homework completion, class assessments, periodic tests, notebook review, behaviour indicators, teacher notes, and parent engagement. Observation is broad because learning problems rarely show up in only one place.
+
+## Understand
+Raw data becomes interpretable school reality: weak concepts, incomplete practice, inconsistent attendance, section-level teaching drift, students who are slipping quietly, and parents who need earlier guidance.
+
+## Recommend
+Every insight must lead to a next step. If fractions are weak, the product recommends revision, parent support, a short reteach intervention, or principal coaching priorities. The recommendation must be concrete enough to use immediately.
+
+## Automate
+Wherever schools repeat the same translation work—creating revision packs, summarizing PTM notes, preparing parent digests, digitizing paper records—the system takes over. The teacher stays in control of teaching; the repetitive scaffolding becomes automatic.
+
+## Measure improvement
+The loop ends only when the concept improves, risk lowers, homework completion rises, or parent engagement increases. The product must prove it changed behavior and outcomes.
+
+## Product narrative
+EduNestHQ is best explained as a **School Intelligence Layer**. It sits on top of a working ERP, respects existing teaching practice, and continually asks one question: *What is the next action most likely to improve learning?*
+
+## Design implication
+Invisible intelligence creates a calmer product. There is no prompt box, no “ask AI” anxiety, and no burden on teachers to translate teaching needs into machine-readable instructions. The software should feel like a helpful school operations team that already understands context.
+
+<Callout type="warning" title="Guardrail">
+If a feature only explains performance but does not change what happens next, it belongs in a report, not in the core product.
+</Callout>

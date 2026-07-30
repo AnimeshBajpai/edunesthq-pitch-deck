@@ -1,0 +1,27 @@
+<LoopDiagram
+  title="Loop 3 · Student Risk Detection"
+  description="attendance+homework+assessments+behaviour → AI predicts risk → teacher notified → parent notified → intervention assigned → progress monitored → risk removed → Loop Closed"
+  code={`flowchart LR
+    A[Attendance + homework + assessments + behaviour] --> B[Risk predicted]
+    B --> C[Teacher notified]
+    C --> D[Parent notified]
+    D --> E[Intervention assigned]
+    E --> F[Progress monitored]
+    F --> G[Risk removed]
+    G --> H[Loop Closed]`}
+  steps={["Risk is inferred from multiple signals because struggling students do not always fail loudly.", "The teacher is notified first with concise reasons: attendance dip, incomplete homework, repeated concept weakness, or behaviour change.", "Parents are informed early and constructively before the situation becomes severe.", "An intervention is assigned—extra practice, counseling referral, routine check-in, or attendance follow-up.", "The product monitors whether the signals stabilize over the next days or weeks.", "The loop closes only when the student exits the risk band."]}
+  metric="Reduce unresolved at-risk students by 30% within one term."
+/>
+
+## Why this loop matters
+attendance+homework+Assessments+behaviour is only valuable if it leads to action quickly enough for the school to still intervene. This loop turns a signal into a bounded recovery cycle.
+
+## Operating notes
+- Teachers keep their current teaching style.
+- The product does the translation work between data, recommendation, communication, and measurement.
+- The loop can escalate to principal or parent only when the context warrants it.
+
+## Failure modes to watch
+- Recommendations arrive too late to influence the next teaching window.
+- Follow-up checks are not scheduled, leaving loops open indefinitely.
+- Communication happens without clear ownership of the next action.

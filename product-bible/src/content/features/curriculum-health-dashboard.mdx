@@ -1,0 +1,53 @@
+## Problem
+Schools often know exam scores but not whether the curriculum itself is travelling evenly across sections and concepts.
+
+## Current Workflow
+HODs discover drift through notebooks, sporadic observation, or post-result analysis.
+
+## Why Existing ERP Fails
+The ERP tracks lesson completion mechanically, not whether concepts are landing with students.
+
+## Solution
+Measure curriculum health through concept mastery, assessment quality, pacing confidence, and cross-section consistency.
+
+## Workflow Diagram
+<MermaidDiagram title="Curriculum Health Dashboard workflow" code={`flowchart LR
+A[Curriculum plan + outcomes] --> B[Coverage and mastery analysis]
+B --> C[Weak concepts / pacing drift]
+C --> D[Academic planning]`} />
+
+## Conceptual UI Mockups
+<Panel><div className="grid gap-4 md:grid-cols-2"><div className="rounded-3xl border p-5">Fractions · High coverage, low mastery</div><div className="rounded-3xl border p-5">Grammar sequencing mismatch across sections</div></div></Panel>
+
+## AI Decision Flow
+The dashboard compares planned coverage, assessed outcomes, and revision frequency to find where the curriculum needs intervention.
+
+## Inputs
+- Curriculum map
+- Assessment concept performance
+- Section comparisons
+- Homework and revision signals
+
+## Outputs
+- Concept health indicators
+- Section drift alerts
+- Planning recommendations
+
+## Recommendations
+Use this dashboard in HOD and principal review meetings to prioritize curricular repair, not just teacher accountability.
+
+## Loop Closure
+Feeds **Loop 5**.
+
+## KPIs
+- Concept coverage health
+- Cross-section variance reduction
+- Improvement after curriculum intervention
+
+## Edge Cases
+- Subjects with qualitative assessment need lighter interpretation
+- Schedule disruptions can distort pacing signals
+- Schools may lack clean curriculum map metadata initially
+
+## Future Enhancements
+Add national benchmarking and board-specific concept progression models.

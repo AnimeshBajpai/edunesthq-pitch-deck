@@ -1,0 +1,54 @@
+## Problem
+Teachers need a compact view of class health, but they do not have time for dashboard archaeology.
+
+## Current Workflow
+They rely on intuition, scattered ERP pages, and notebook memory to decide who needs help.
+
+## Why Existing ERP Fails
+Traditional dashboards summarize historical data but rarely suggest what to do in tomorrow’s class.
+
+## Solution
+Give teachers a focused command view: weak concepts, students needing attention, revision progress, and follow-up checks that matter this week.
+
+## Workflow Diagram
+<MermaidDiagram title="Teacher Analytics workflow" code={`flowchart LR
+A[Class signals] --> B[Teacher analytics view]
+B --> C[Intervention suggestions]
+C --> D[Teacher action]
+D --> E[Outcome refresh]`} />
+
+## Conceptual UI Mockups
+<AssessmentWorkspaceMockup />
+
+## AI Decision Flow
+The system prioritizes recency, severity, and actionability so teachers see the most important five things, not fifty charts.
+
+## Inputs
+- Attendance trends
+- Homework completion
+- Assessment concept gaps
+- Revision engagement
+
+## Outputs
+- Daily priority list
+- Concept watchlist
+- Recommended actions
+
+## Recommendations
+Keep the interface oriented around “today, this week, next assessment” rather than generic date filters.
+
+## Loop Closure
+Supports **Loop 6** and strengthens **Loop 2**.
+
+## KPIs
+- Teacher weekly active usage
+- Recommendation acceptance rate
+- Time saved in planning remedial action
+
+## Edge Cases
+- Teachers handling multiple sections need fast comparisons
+- Low-data weeks should degrade gracefully
+- Substitute teachers may need read-only context
+
+## Future Enhancements
+Add section-comparison overlays and voice summaries for quick morning review.

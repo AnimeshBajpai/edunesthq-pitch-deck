@@ -1,0 +1,55 @@
+## Problem
+Teachers need frequent checks for understanding, but creating fresh quizzes every week takes time and often gets deprioritized.
+
+## Current Workflow
+Teachers reuse old papers, adapt textbook exercises, or create short tests manually after school.
+
+## Why Existing ERP Fails
+ERPs may store exam schedules and marks but do not help generate the assessment artifact itself.
+
+## Solution
+Provide fast quiz drafting aligned to class, topic, difficulty mix, and assessment purpose, while preserving teacher authority to review before use.
+
+## Workflow Diagram
+<MermaidDiagram title="Quiz Generation workflow" code={`flowchart LR
+A[Teacher selects class/topic] --> B[Quiz draft generated]
+B --> C[Teacher edits or approves]
+C --> D[Quiz delivered]
+D --> E[Responses evaluated]
+E --> F[Assessment intelligence begins]`} />
+
+## Conceptual UI Mockups
+<AssessmentWorkspaceMockup />
+
+## AI Decision Flow
+The engine balances topic coverage, question type variety, recent weaknesses, and expected time-on-task so the quiz is useful for diagnosis, not just completion.
+
+## Inputs
+- Class and subject
+- Topic or chapter
+- Prior weak concepts
+- Desired length and difficulty mix
+
+## Outputs
+- Quiz draft
+- Answer key / marking guide
+- Tags for concept mapping
+
+## Recommendations
+Use the generated quiz as the front-end of Loop 1 so assessment design feeds downstream analysis cleanly.
+
+## Loop Closure
+Closes **Loop 1: Assessment Intelligence** by improving the quality and frequency of diagnostic assessments.
+
+## KPIs
+- Weekly quiz generation usage
+- Teacher edit time before approval
+- Percentage of quizzes used for concept analysis
+
+## Edge Cases
+- Teachers may want board-style wording or their own tone
+- Some subjects need diagram/image questions
+- Internet may be unstable during morning prep
+
+## Future Enhancements
+Add board-pattern presets, bilingual support, and section-specific quiz adaptation.

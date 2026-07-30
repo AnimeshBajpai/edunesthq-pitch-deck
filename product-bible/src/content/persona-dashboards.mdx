@@ -1,0 +1,169 @@
+<Callout type="info" title="What this page is for">
+These are not company-level KPIs. These are the actual dashboard tiles each persona sees in the product, limited to signals the system can derive from data it already has.
+</Callout>
+
+## Why this page exists
+The KPI page explains how EduNestHQ judges product success as a business. This page explains something different: the day-to-day operational widgets that appear in front of teachers, parents, principals, and school admins.
+
+That distinction matters. A principal does not open the product to read NPS. A teacher does not need logo retention. Each persona needs a small set of concrete signals that help them act in the next class, this week, or this assessment cycle.
+
+## Teacher dashboard
+<DashboardMetricTable
+  title="Teacher dashboard tiles"
+  description="A compact teaching command view built from classroom data the system already sees."
+  metrics={[
+    {
+      metric: 'Class average score per subject / assessment + trend',
+      detail: 'Shows the current class average for each subject and assessment, with a short trend line so the teacher can see whether the class is moving up, flat, or down.',
+      source: 'Assessments',
+    },
+    {
+      metric: 'At-risk students currently flagged',
+      detail: 'Displays how many students need attention right now, with the expectation that the teacher can click into who is flagged and why.',
+      source: 'Risk Detection engine',
+    },
+    {
+      metric: 'Concept-wise mastery heatmap',
+      detail: 'Highlights which concepts are strong, unstable, or weak based on question-level performance rather than total marks alone.',
+      source: 'Question-tagged assessments',
+    },
+    {
+      metric: 'Homework completion rate',
+      detail: 'Shows the share of homework completed for the class so incomplete practice becomes visible before the next test exposes it.',
+      source: 'Homework module',
+    },
+    {
+      metric: 'Class attendance rate',
+      detail: 'Summarizes attendance consistency for the class because low presence often explains low progress.',
+      source: 'Attendance module',
+    },
+    {
+      metric: 'Revision pack assigned → completed rate',
+      detail: 'Shows whether assigned revision packs are being completed, so the teacher can tell the difference between weak learning and unfinished follow-up.',
+      source: 'Personalized Revision feature',
+    },
+    {
+      metric: 'Improvement rate after revision',
+      detail: 'Compares the baseline assessment with the mini reassessment to show whether the revision actually helped.',
+      source: 'Assessments',
+    },
+    {
+      metric: 'Question-wise error analysis',
+      detail: 'Identifies which questions tripped up the class most often, making it easier to decide what to reteach first.',
+      source: 'Assessments',
+    },
+  ]}
+/>
+
+<Callout type="success" title="Teacher framing">
+These tiles are designed to answer one plain-language question: what should I act on before my next class, without making me hunt through reports?
+</Callout>
+
+## Parent view · Weekly Digest
+<DashboardMetricTable
+  title="Parent digest tiles"
+  description="A calm, natural-language summary that compares the child only to their own progress over time."
+  metrics={[
+    {
+      metric: "Child's attendance %",
+      detail: 'Shows attendance as a simple percentage so the parent can connect presence with learning rhythm.',
+      source: 'Attendance',
+    },
+    {
+      metric: 'Homework completion rate',
+      detail: 'Summarizes how consistently homework is being completed, not to police the child, but to help the family spot routine gaps.',
+      source: 'Homework',
+    },
+    {
+      metric: 'Subject-wise strengths and weaknesses',
+      detail: 'Explains where the child is doing well and where extra support is needed, based on assessment patterns.',
+      source: 'Assessments',
+    },
+    {
+      metric: 'Improvement trend vs. past self',
+      detail: 'Shows whether the child is improving against their own earlier performance. It never compares them against classmates.',
+      source: 'Assessments, historical',
+    },
+    {
+      metric: 'Revision assigned vs. completed',
+      detail: 'Makes it clear whether follow-up work was assigned and whether it was finished, so the parent knows what is still open.',
+      source: 'Revision feature',
+    },
+    {
+      metric: "This week's suggested focus / home activity",
+      detail: 'Provides one clear area to support at home and one manageable activity, so the digest ends in action rather than anxiety.',
+      source: 'System recommendation output',
+    },
+    {
+      metric: 'Risk alert, only if applicable',
+      detail: 'Appears only when the product sees a genuine concern pattern that needs earlier attention from home and school together.',
+      source: 'Risk Detection',
+    },
+  ]}
+/>
+
+<ParentDigestMockup />
+
+## Principal / School Admin dashboard
+<DashboardMetricTable
+  title="Principal and school admin dashboard tiles"
+  description="A coaching and school-health view that uses aggregated signals to guide support, intervention, and review."
+  metrics={[
+    {
+      metric: 'School-wide performance by grade and subject',
+      detail: 'Shows how grades and subjects are performing overall, helping leadership focus support where academic weakness is broadest.',
+      source: 'Assessments, aggregated',
+    },
+    {
+      metric: 'Attendance trends, school-wide and grade-wise',
+      detail: 'Surfaces attendance movement across the full school and by grade so leadership can spot patterns early.',
+      source: 'Attendance',
+    },
+    {
+      metric: 'At-risk student count and trend, school-wide',
+      detail: 'Tracks how many students are currently flagged and whether that number is improving or worsening over time.',
+      source: 'Risk Detection, aggregated',
+    },
+    {
+      metric: 'Teacher-wise class performance and improvement',
+      detail: 'Frames class outcomes as a coaching signal for principals and HODs, not as a public scorecard or surveillance layer.',
+      source: 'Assessments, aggregated',
+    },
+    {
+      metric: 'Assessment quality',
+      detail: 'Shows question difficulty spread and calibration so school leaders can see whether an assessment was well-balanced and useful.',
+      source: 'Assessments, question-level',
+    },
+    {
+      metric: 'School-wide revision completion rate',
+      detail: 'Shows whether assigned revision is actually being completed across the school, grade, or cohort.',
+      source: 'Revision feature, aggregated',
+    },
+    {
+      metric: 'Parent digest engagement rate',
+      detail: 'Measures whether families are opening and receiving weekly digests, which helps leadership understand communication reach.',
+      source: 'Communication module (read receipts)',
+    },
+    {
+      metric: 'Intervention success rate',
+      detail: 'Tracks the percentage of flagged students who improved after follow-up action, which is the clearest sign that the loop is working.',
+      source: 'Risk Detection + follow-up Assessments/Attendance',
+    },
+    {
+      metric: 'Term / year-over-year learning outcome improvement',
+      detail: 'Shows whether learning outcomes are strengthening over longer periods, which helps leadership judge whether school-level interventions are compounding.',
+      source: 'Assessments, longitudinal',
+    },
+  ]}
+/>
+
+<Callout type="warning" title="Leadership framing">
+The leadership dashboard must remain a support system. Teacher-facing and school-facing metrics should guide coaching, assessment quality, and intervention review—not create a surveillance culture.
+</Callout>
+
+## Design guardrails
+- Only show metrics that are clearly derivable from current system data.
+- Prefer trend plus recommended next action over isolated numbers.
+- Compare parents and students against past self, not against other families or classmates.
+- Keep the tile count intentionally small so the dashboard remains learnable in minutes.
+- Exclude metrics like time saved or curriculum-plan adherence here because they are not first-order dashboard outputs from the current data set.

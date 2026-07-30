@@ -1,0 +1,29 @@
+<LoopDiagram
+  title="Loop 2 · Personalized Revision"
+  description="assessment → weak concepts → revision pack → student practices → progress tracked → teacher dashboard updated → parent notified → follow-up assessment → improvement measured → Loop Closed"
+  code={`flowchart LR
+    A[Assessment] --> B[Weak concepts]
+    B --> C[Revision pack]
+    C --> D[Student practices]
+    D --> E[Progress tracked]
+    E --> F[Teacher dashboard updated]
+    F --> G[Parent notified]
+    G --> H[Follow-up assessment]
+    H --> I[Improvement measured]
+    I --> J[Loop Closed]`}
+  steps={["The product begins with concept-level weakness rather than generic low marks.", "It creates a revision pack containing concept summary, scaffolded practice, and short mastery checks.", "The pack is assigned automatically; teachers do not author each worksheet by hand.", "Student completion and performance are tracked as the work happens.", "Teacher and principal surfaces refresh with completion quality, not only assignment status.", "Parents are notified with a plain-language explanation and one or two home support actions.", "A follow-up check measures whether the concept improved enough to close the loop."]}
+  metric="70%+ revision completion and >10 point gain on assigned topics."
+/>
+
+## Why this loop matters
+Assessment is only valuable if it leads to action quickly enough for the school to still intervene. This loop turns a signal into a bounded recovery cycle.
+
+## Operating notes
+- Teachers keep their current teaching style.
+- The product does the translation work between data, recommendation, communication, and measurement.
+- The loop can escalate to principal or parent only when the context warrants it.
+
+## Failure modes to watch
+- Recommendations arrive too late to influence the next teaching window.
+- Follow-up checks are not scheduled, leaving loops open indefinitely.
+- Communication happens without clear ownership of the next action.

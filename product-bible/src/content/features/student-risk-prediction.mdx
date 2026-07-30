@@ -1,0 +1,56 @@
+## Problem
+Students can decline quietly across attendance, homework, and small assessments before anyone notices in time.
+
+## Current Workflow
+Teachers and coordinators notice some cases manually, but early intervention depends on intuition and luck.
+
+## Why Existing ERP Fails
+The ERP stores the signals separately; it does not connect them into an early-warning system.
+
+## Solution
+Combine attendance, homework, assessments, and behaviour to predict risk, notify staff early, trigger intervention, and monitor whether the student exits the risk state.
+
+## Workflow Diagram
+<MermaidDiagram title="Student Risk Prediction workflow" code={`flowchart LR
+A[Attendance + homework + assessment + behaviour] --> B[Risk score]
+B --> C[Teacher alert]
+C --> D[Parent alert]
+D --> E[Intervention]
+E --> F[Monitoring]
+F --> G[Risk cleared]`} />
+
+## Conceptual UI Mockups
+<Panel><div className="grid gap-4 md:grid-cols-3"><div className="rounded-3xl border p-5">Attendance trend ↓</div><div className="rounded-3xl border p-5">Homework inconsistency ↑</div><div className="rounded-3xl border p-5">Concept weakness repeating</div></div></Panel>
+
+## AI Decision Flow
+Risk should not be a black box. The product explains which signals triggered the alert and how urgent the case is.
+
+## Inputs
+- Attendance streaks
+- Homework completion quality
+- Assessment dips
+- Behaviour or participation notes
+
+## Outputs
+- Student risk band
+- Trigger reasons
+- Suggested intervention path
+
+## Recommendations
+Suggest low-friction interventions first, then escalate only when the pattern persists.
+
+## Loop Closure
+Closes **Loop 3**.
+
+## KPIs
+- Precision of high-risk alerts
+- Time to first intervention
+- Percent of at-risk students recovered
+
+## Edge Cases
+- Sparse data for new admissions
+- False positives during illness or family travel
+- Behaviour data may be inconsistent across teachers
+
+## Future Enhancements
+Add counselor workflow integration and cohort-risk views for house/class coordinators.

@@ -1,0 +1,54 @@
+## Problem
+PTMs become stressful when teachers have to reconstruct months of student context minutes before meeting parents.
+
+## Current Workflow
+Teachers manually gather marks, notebook comments, and memory before each meeting.
+
+## Why Existing ERP Fails
+The ERP stores data but does not synthesize a balanced, useful conversation guide.
+
+## Solution
+Generate concise PTM summaries with strengths, concerns, interventions attempted, home support suggestions, and next review checkpoint.
+
+## Workflow Diagram
+<MermaidDiagram title="PTM Summary Generator workflow" code={`flowchart LR
+A[Student history] --> B[PTM summary draft]
+B --> C[Teacher reviews]
+C --> D[Parent conversation]
+D --> E[Action notes captured]`} />
+
+## Conceptual UI Mockups
+<Panel><div className="space-y-3"><div className="rounded-2xl border p-4">Strengths: reading fluency, class participation</div><div className="rounded-2xl border p-4">Current focus: fractions, homework consistency</div><div className="rounded-2xl border p-4">Suggested home routine: 15-minute practice twice weekly</div></div></Panel>
+
+## AI Decision Flow
+The summary blends academic, habit, and progress data so PTMs stay constructive and specific.
+
+## Inputs
+- Assessment history
+- Homework and attendance trends
+- Teacher notes
+- Parent digest history
+
+## Outputs
+- PTM summary
+- Suggested talking points
+- Follow-up checkpoint
+
+## Recommendations
+Make it easy to end the meeting with a shared plan and a review date.
+
+## Loop Closure
+Supports **Loop 4** and **Loop 3**.
+
+## KPIs
+- Teacher prep time saved
+- PTM action follow-through
+- Parent satisfaction
+
+## Edge Cases
+- Sensitive student issues need manual edits
+- Multiple guardians may need different communication styles
+- PTM summaries should avoid overloading families
+
+## Future Enhancements
+Add multilingual printouts and post-PTM action tracking.

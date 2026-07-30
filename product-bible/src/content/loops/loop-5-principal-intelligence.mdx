@@ -1,0 +1,27 @@
+<LoopDiagram
+  title="Loop 5 · Principal Intelligence"
+  description="school data → school analytics → weak subjects → teacher discussion → remedial planning → next assessment → improvement report → Loop Closed"
+  code={`flowchart LR
+    A[School data] --> B[School analytics]
+    B --> C[Weak subjects]
+    C --> D[Teacher discussion]
+    D --> E[Remedial planning]
+    E --> F[Next assessment]
+    F --> G[Improvement report]
+    G --> H[Loop Closed]`}
+  steps={["School-level data is synthesized into subject, section, and teacher support views.", "The principal identifies where coaching energy should go first.", "Discussion with teachers is grounded in evidence, not anecdotes.", "A remedial plan is created and tracked through the next assessment cycle.", "The improvement report closes the loop by showing whether the plan worked, where, and for whom."]}
+  metric="At least 80% of principal-led remedial plans reviewed against follow-up outcome data."
+/>
+
+## Why this loop matters
+school data is only valuable if it leads to action quickly enough for the school to still intervene. This loop turns a signal into a bounded recovery cycle.
+
+## Operating notes
+- Teachers keep their current teaching style.
+- The product does the translation work between data, recommendation, communication, and measurement.
+- The loop can escalate to principal or parent only when the context warrants it.
+
+## Failure modes to watch
+- Recommendations arrive too late to influence the next teaching window.
+- Follow-up checks are not scheduled, leaving loops open indefinitely.
+- Communication happens without clear ownership of the next action.

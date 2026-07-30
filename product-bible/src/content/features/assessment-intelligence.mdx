@@ -1,0 +1,56 @@
+## Problem
+Most schools stop at marks. Teachers know which children struggled, but not always which concept or question pattern caused it.
+
+## Current Workflow
+After marking, teachers enter total scores into the ERP and maybe glance at toppers versus strugglers.
+
+## Why Existing ERP Fails
+The ERP records assessment outcomes but does not convert them into actionable remediation or home communication.
+
+## Solution
+Transform marked work into question-wise and concept-wise insight, then automatically launch recommendations, revision, and follow-up measurement.
+
+## Workflow Diagram
+<MermaidDiagram title="Assessment Intelligence workflow" code={`flowchart LR
+A[Marked assessment] --> B[Question-wise capture]
+B --> C[Concept analysis]
+C --> D[Recommendations]
+D --> E[Revision + parent digest]
+E --> F[Mini reassessment]
+F --> G[Improvement measured]`} />
+
+## Conceptual UI Mockups
+<AssessmentWorkspaceMockup />
+
+## AI Decision Flow
+Signals include error clustering by concept, distractor patterns, class-wide versus student-specific weakness, and repeat weakness across earlier assessments.
+
+## Inputs
+- Marked answer sheets or digital submissions
+- Question blueprint and concept tags
+- Student assessment history
+
+## Outputs
+- Weak concept list
+- Student groups for support
+- Teacher action rail
+- Parent digest summary
+
+## Recommendations
+Suggest reteach duration, which students need revision, whether the principal should see a section-level issue, and when to trigger a mini reassessment.
+
+## Loop Closure
+Closes **Loop 1** and feeds **Loop 6**.
+
+## KPIs
+- Time from marking to insight
+- Percentage of assessments with question-wise analysis
+- Improvement on flagged concepts
+
+## Edge Cases
+- Handwritten papers may need validation for ambiguous marks
+- Some assessments are too short for strong confidence
+- Cross-subject projects need different interpretation logic
+
+## Future Enhancements
+Add richer question taxonomies, descriptive answer scoring support, and quality diagnostics for assessment design itself.

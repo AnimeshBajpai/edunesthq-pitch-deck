@@ -1,0 +1,55 @@
+## Problem
+The school remains partially paper-based at the moment of capture, which makes the ERP lag reality by hours or days.
+
+## Current Workflow
+Teachers mark attendance, record marks, update homework, and inspect notebooks on paper first, then re-enter the information later if time permits.
+
+## Why Existing ERP Fails
+The ERP assumes typed entry. That assumption breaks on busy mornings, exam weeks, and teacher-heavy schedules.
+
+## Solution
+Paper First at launch: photo of attendance register → attendance updated; photo of marks register → marks digitized; photo of homework → homework updated; photo of notebook → completion status updated. No typing required for the common path.
+
+## Workflow Diagram
+<MermaidDiagram title="Paper to Digital workflow" code={`flowchart LR
+A[Photo of paper artifact] --> B[Structured extraction]
+B --> C[Confidence + validation]
+C --> D[ERP update / recommendation trigger]
+D --> E[Downstream learning loops]`} />
+
+## Conceptual UI Mockups
+<PaperCaptureMockup />
+
+## AI Decision Flow
+The system detects artifact type, extracts structure, flags low-confidence rows, and routes clean data straight into the intelligence layer.
+
+## Inputs
+- Attendance register photos
+- Marks register photos
+- Homework diary photos
+- Notebook completion photos
+
+## Outputs
+- Updated attendance
+- Digitized marks
+- Homework status
+- Completion status signals
+
+## Recommendations
+Show confidence indicators and quick human correction only when necessary. The default path must remain faster than typing.
+
+## Loop Closure
+Feeds **Loop 1**, **Loop 2**, and **Loop 3** by reducing data latency.
+
+## KPIs
+- Time saved on data entry
+- Percentage of records captured via camera
+- Reduction in missing or delayed data
+
+## Edge Cases
+- Poor lighting or handwriting quality
+- Multi-page registers
+- Schools with strict device usage policies inside classrooms
+
+## Future Enhancements
+Add offline capture, multi-language handwriting support, and bulk class-set scanning.

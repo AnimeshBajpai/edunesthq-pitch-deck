@@ -1,0 +1,26 @@
+<LoopDiagram
+  title="Loop 6 · Teacher Support"
+  description="assessment → weak concepts → AI recommendation → teacher intervention → mini assessment → improvement → Loop Closed"
+  code={`flowchart LR
+    A[Assessment] --> B[Weak concepts]
+    B --> C[Teacher recommendation]
+    C --> D[Teacher intervention]
+    D --> E[Mini assessment]
+    E --> F[Improvement]
+    F --> G[Loop Closed]`}
+  steps={["The product identifies where the class needs immediate help.", "Recommendations stay light-touch: pacing suggestion, regrouping idea, quick practice, or follow-up mini check.", "The teacher chooses the intervention that fits classroom reality.", "A short mini assessment verifies whether the class moved forward.", "If not, the recommendation escalates instead of silently disappearing."]}
+  metric="Teacher recommendation acceptance above 50% with class-level concept improvement tracking."
+/>
+
+## Why this loop matters
+Assessment is only valuable if it leads to action quickly enough for the school to still intervene. This loop turns a signal into a bounded recovery cycle.
+
+## Operating notes
+- Teachers keep their current teaching style.
+- The product does the translation work between data, recommendation, communication, and measurement.
+- The loop can escalate to principal or parent only when the context warrants it.
+
+## Failure modes to watch
+- Recommendations arrive too late to influence the next teaching window.
+- Follow-up checks are not scheduled, leaving loops open indefinitely.
+- Communication happens without clear ownership of the next action.
