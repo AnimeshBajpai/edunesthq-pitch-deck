@@ -24,8 +24,13 @@ export function SearchBar({ pages }: { pages: PageRecord[] }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" className="w-full justify-start gap-3 rounded-full text-muted-foreground md:w-[320px]">
-          <Search className="h-4 w-4" /> Search working doc
+        <Button
+          variant="outline"
+          size="icon"
+          className="shrink-0 rounded-full text-muted-foreground sm:h-10 sm:w-auto sm:justify-start sm:gap-2 sm:px-4 md:w-[320px]"
+        >
+          <Search className="h-4 w-4" />
+          <span className="hidden sm:inline">Search working doc</span>
         </Button>
       </DialogTrigger>
       <DialogContent>

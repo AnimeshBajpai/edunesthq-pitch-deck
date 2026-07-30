@@ -26,27 +26,27 @@ export function AppShell({ pages, theme, toggleTheme, children }: { pages: PageR
   return (
     <div className="page-shell pb-10">
       <header className="no-print sticky top-4 z-40 mt-4">
-        <div className="glass-panel flex items-center justify-between gap-3 rounded-3xl px-4 py-3">
-          <div className="flex items-center gap-3">
-            <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen((current) => !current)}><Menu className="h-5 w-5" /></Button>
+        <div className="glass-panel flex items-center justify-between gap-2 rounded-3xl px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <Button variant="ghost" size="icon" className="shrink-0 lg:hidden" onClick={() => setOpen((current) => !current)}><Menu className="h-5 w-5" /></Button>
             <Button
               variant="ghost"
               size="icon"
-              className="hidden lg:inline-flex"
+              className="hidden shrink-0 lg:inline-flex"
               onClick={() => setCollapsed((current) => !current)}
               title={collapsed ? 'Show Overview panel' : 'Hide Overview panel'}
             >
               {collapsed ? <PanelLeftOpen className="h-5 w-5" /> : <PanelLeftClose className="h-5 w-5" />}
             </Button>
-            <div className="flex items-center gap-3">
-              <div className="rounded-2xl bg-primary/10 p-2 text-primary"><Sparkles className="h-5 w-5" /></div>
-              <div>
-                <div className="text-sm font-semibold">{siteConfig.title}</div>
-                <div className="text-xs text-muted-foreground">Internal working draft for cofounder discussion</div>
+            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+              <div className="shrink-0 rounded-2xl bg-primary/10 p-2 text-primary"><Sparkles className="h-5 w-5" /></div>
+              <div className="min-w-0">
+                <div className="truncate text-sm font-semibold">{siteConfig.title}</div>
+                <div className="hidden truncate text-xs text-muted-foreground sm:block">Internal working draft for cofounder discussion</div>
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <SearchBar pages={pages} />
             <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
           </div>
