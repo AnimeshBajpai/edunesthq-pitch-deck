@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Check, ChevronRight, Home, ListChecks, MessageCircle, RotateCcw, Send, UserRound, Users, WandSparkles } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Check, Home, ListChecks, MessageCircle, RotateCcw, Send, UserRound, Users, WandSparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 type StageKey = 'setup' | 'preview' | 'distribute' | 'attempt' | 'result' | 'digest' | 'insights' | 'revision'
@@ -62,6 +62,45 @@ const tabs = [
   [UserRound, 'Me'],
 ] as const
 
+const subjectCatalog: Record<string, Record<string, Record<string, string[]>>> = {
+  Mathematics: {
+    Fractions: {
+      'Equivalent & comparing': ['Fractions as parts of a whole', 'Comparing unlike denominators'],
+      Operations: ['Adding fractions', 'Subtracting fractions'],
+    },
+    Geometry: {
+      Angles: ['Types of angles', 'Angle sum property'],
+    },
+  },
+  Science: {
+    Light: {
+      Reflection: ['Laws of reflection', 'Plane mirrors'],
+    },
+    'Motion & Force': {
+      'Force basics': ['Balanced and unbalanced forces'],
+    },
+  },
+  English: {
+    Grammar: {
+      Tenses: ['Present tense', 'Past tense'],
+    },
+    Writing: {
+      'Paragraph writing': ['Topic sentences', 'Supporting details'],
+    },
+  },
+}
+
+const defaultSelectedSubjects = ['Mathematics']
+const defaultSelectedChapters: Record<string, string[]> = { Mathematics: ['Fractions'] }
+const defaultSelectedSections: Record<string, string[]> = { 'Mathematics::Fractions': ['Equivalent & comparing'] }
+const defaultSelectedSubtopics: Record<string, string[]> = {
+  'Mathematics::Fractions::Equivalent & comparing': ['Fractions as parts of a whole'],
+}
+
+function toggleValue(list: string[], value: string) {
+  return list.includes(value) ? list.filter((item) => item !== value) : [...list, value]
+}
+
 function IOSPhoneFrame({
   title,
   subtitle,
@@ -77,21 +116,27 @@ function IOSPhoneFrame({
   onReset: () => void
   children: React.ReactNode
 }) {
+  const scrollRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: 0 })
+  }, [screen])
+
   return (
-    <div className="mx-auto w-full max-w-[372px]" style={phoneFont}>
-      <div className="rounded-[42px] bg-[#111214] p-2.5 shadow-[0_30px_70px_rgba(15,23,42,0.28)] dark:bg-black">
-        <div className="relative overflow-hidden rounded-[34px] border border-white/10 bg-[#f4f5f7] text-[#101828] dark:border-white/5 dark:bg-[#111317] dark:text-white">
-          <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-center">
-            <div className="h-7 w-36 rounded-b-[20px] bg-[#111214] dark:bg-black" />
+    <div className="mx-auto w-full max-w-[393px]" style={phoneFont}>
+      <div className="aspect-[393/852] rounded-[62px] bg-[#111214] p-3 shadow-[0_30px_70px_rgba(15,23,42,0.28)] dark:bg-black">
+        <div className="relative flex h-full flex-col overflow-hidden rounded-[48px] border border-white/10 bg-[#f4f5f7] text-[#101828] dark:border-white/5 dark:bg-[#111317] dark:text-white">
+          <div className="pointer-events-none absolute inset-x-0 top-3 z-10 flex justify-center">
+            <div className="h-[26px] w-[100px] rounded-full bg-[#0a0a0b]" />
           </div>
-          <div className="flex items-center justify-between px-5 pb-2 pt-3 text-[11px] font-semibold text-[#111827]/75 dark:text-white/75">
+          <div className="flex shrink-0 items-center justify-between px-6 pb-1 pt-4 text-[13px] font-semibold text-[#111827]/80 dark:text-white/80">
             <span>9:41</span>
             <div className="flex items-center gap-1.5">
               <span>5G</span>
               <span className="rounded-full border border-current px-1.5 py-0.5 text-[10px] leading-none">89%</span>
             </div>
           </div>
-          <div className="border-b border-black/5 bg-white/82 px-5 pb-3 pt-2 backdrop-blur dark:border-white/10 dark:bg-[#111317]/88">
+          <div className="shrink-0 border-b border-black/5 bg-white/82 px-5 pb-3 pt-2 backdrop-blur dark:border-white/10 dark:bg-[#111317]/88">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <div className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#2563eb] dark:text-[#7dd3fc]">Quiz journey</div>
@@ -116,10 +161,14 @@ function IOSPhoneFrame({
               </button>
             </div>
           </div>
-          <div data-screen={screen} className="min-h-[620px] bg-[#f4f5f7] px-4 py-4 dark:bg-[#111317]">
+          <div
+            ref={scrollRef}
+            data-screen={screen}
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[#f4f5f7] px-4 py-4 dark:bg-[#111317] [-webkit-overflow-scrolling:touch] [scrollbar-width:thin]"
+          >
             {children}
           </div>
-          <div className="border-t border-black/5 bg-white/90 px-4 py-3 backdrop-blur dark:border-white/10 dark:bg-[#111317]/92">
+          <div className="shrink-0 border-t border-black/5 bg-white/90 px-4 py-3 backdrop-blur dark:border-white/10 dark:bg-[#111317]/92">
             <div className="grid grid-cols-4 gap-2 text-center text-[11px] text-[#667085] dark:text-white/55">
               {tabs.map(([Icon, label], index) => (
                 <div key={String(label)} className={cn('rounded-2xl px-2 py-2', index === 1 && 'bg-[#e9eef8] text-[#2563eb] dark:bg-white/10 dark:text-white')}>
@@ -139,14 +188,72 @@ function Surface({ children, className }: { children: React.ReactNode; className
   return <div className={cn('rounded-[24px] border border-black/5 bg-white p-4 shadow-[0_10px_25px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-[#171a20]', className)}>{children}</div>
 }
 
-function Row({ label, value, onClick }: { label: string; value: string; onClick?: () => void }) {
+function SelectRow({
+  label,
+  subtitle,
+  active,
+  variant,
+  onClick,
+}: {
+  label: string
+  subtitle?: string
+  active: boolean
+  variant: 'checkbox' | 'radio'
+  onClick: () => void
+}) {
   return (
-    <button type="button" onClick={onClick} className={cn('flex w-full items-center justify-between rounded-[18px] px-3 py-3 text-left transition', onClick ? 'hover:bg-[#f4f7fb] dark:hover:bg-white/5' : '')}>
-      <div>
-        <div className="text-[11px] uppercase tracking-[0.18em] text-[#667085] dark:text-white/45">{label}</div>
-        <div className="mt-1 text-[15px] font-medium">{value}</div>
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={cn(
+        'flex w-full items-center gap-3 rounded-[18px] border p-3 text-left transition',
+        active ? 'border-[#2563eb] bg-[#eff6ff] dark:border-[#7dd3fc] dark:bg-[#112135]' : 'border-black/5 bg-white hover:bg-[#f4f7fb] dark:border-white/10 dark:bg-[#171a20] dark:hover:bg-white/5',
+      )}
+    >
+      <div
+        className={cn(
+          'flex h-5 w-5 shrink-0 items-center justify-center border transition',
+          variant === 'checkbox' ? 'rounded-[6px]' : 'rounded-full',
+          active ? 'border-[#2563eb] bg-[#2563eb] text-white' : 'border-[#cbd5e1] bg-transparent text-transparent dark:border-white/25',
+        )}
+      >
+        <Check className="h-3.5 w-3.5" />
       </div>
-      <ChevronRight className="h-4 w-4 text-[#98a2b3]" />
+      <div className="min-w-0 flex-1">
+        <div className="text-[14px] font-medium">{label}</div>
+        {subtitle && <div className="mt-0.5 text-[11px] leading-4 text-[#667085] dark:text-white/55">{subtitle}</div>}
+      </div>
+    </button>
+  )
+}
+
+function Chip({
+  label,
+  active,
+  onClick,
+  small,
+}: {
+  label: string
+  active: boolean
+  onClick: () => void
+  small?: boolean
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={cn(
+        'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-left font-medium transition',
+        small ? 'text-[11px]' : 'text-[12px]',
+        active
+          ? 'border-[#2563eb] bg-[#2563eb] text-white'
+          : 'border-[#d0d5dd] bg-white text-[#344054] hover:border-[#98a2b3] dark:border-white/15 dark:bg-white/5 dark:text-white/75',
+      )}
+    >
+      {active && <Check className="h-3 w-3" />}
+      {label}
     </button>
   )
 }
@@ -270,6 +377,11 @@ export function QuizJourneyWireframe({ stage = 'setup' }: { stage?: StageKey }) 
   const [sendWhatsapp, setSendWhatsapp] = useState(true)
   const [answers, setAnswers] = useState<Record<QuestionKey, ChoiceValue>>({ q1: 'B', q2: 'A' })
   const [selectedStudents, setSelectedStudents] = useState<string[]>(revisionStudents.map((student) => student.id))
+  const [multiSubject, setMultiSubject] = useState(false)
+  const [selectedSubjects, setSelectedSubjects] = useState<string[]>(defaultSelectedSubjects)
+  const [selectedChapters, setSelectedChapters] = useState<Record<string, string[]>>(defaultSelectedChapters)
+  const [selectedSections, setSelectedSections] = useState<Record<string, string[]>>(defaultSelectedSections)
+  const [selectedSubtopics, setSelectedSubtopics] = useState<Record<string, string[]>>(defaultSelectedSubtopics)
 
   useEffect(() => {
     setScreen(initialScreenByStage[stage])
@@ -288,14 +400,46 @@ export function QuizJourneyWireframe({ stage = 'setup' }: { stage?: StageKey }) 
     setSendWhatsapp(true)
     setAnswers({ q1: 'B', q2: 'A' })
     setSelectedStudents(revisionStudents.map((student) => student.id))
+    setMultiSubject(false)
+    setSelectedSubjects(defaultSelectedSubjects)
+    setSelectedChapters(defaultSelectedChapters)
+    setSelectedSections(defaultSelectedSections)
+    setSelectedSubtopics(defaultSelectedSubtopics)
   }
 
   const toggleStudent = (id: string) => {
     setSelectedStudents((current) => current.includes(id) ? current.filter((studentId) => studentId !== id) : [...current, id])
   }
 
+  const toggleSubject = (subject: string) => {
+    if (multiSubject) {
+      setSelectedSubjects((current) => toggleValue(current, subject))
+    } else {
+      setSelectedSubjects([subject])
+    }
+  }
+
+  const toggleChapter = (subject: string, chapter: string) => {
+    setSelectedChapters((current) => ({ ...current, [subject]: toggleValue(current[subject] ?? [], chapter) }))
+  }
+
+  const toggleSection = (subject: string, chapter: string, section: string) => {
+    const key = `${subject}::${chapter}`
+    setSelectedSections((current) => ({ ...current, [key]: toggleValue(current[key] ?? [], section) }))
+  }
+
+  const toggleSubtopic = (subject: string, chapter: string, section: string, subtopic: string) => {
+    const key = `${subject}::${chapter}::${section}`
+    setSelectedSubtopics((current) => ({ ...current, [key]: toggleValue(current[key] ?? [], subtopic) }))
+  }
+
+  const totalSubtopics = Object.values(selectedSubtopics).reduce((sum, list) => sum + list.length, 0)
+  const briefText = selectedSubjects.length === 0 || totalSubtopics === 0
+    ? 'Pick at least one subject and sub-topic to generate a quiz.'
+    : `${selectedSubjects.join(' + ')} quiz covering ${totalSubtopics} sub-topic${totalSubtopics === 1 ? '' : 's'} at ${difficulty.toLowerCase()} difficulty — an 8-minute classroom check before today\u2019s practice period.`
+
   const screenMeta: Record<ScreenKey, { title: string; subtitle: string; largeTitle?: boolean }> = {
-    setup: { title: 'Class 6 · Math', subtitle: 'Build quiz', largeTitle: true },
+    setup: { title: multiSubject ? 'Multi-subject' : (selectedSubjects[0] ?? 'Class 6'), subtitle: 'Build quiz', largeTitle: true },
     preview: { title: 'Generated quiz', subtitle: 'Review draft' },
     distribute: { title: 'Distribution', subtitle: 'Choose channels' },
     attempt: { title: 'Fractions quiz', subtitle: 'Student attempt' },
@@ -311,14 +455,90 @@ export function QuizJourneyWireframe({ stage = 'setup' }: { stage?: StageKey }) 
       {screen === 'setup' && (
         <div className="space-y-4">
           <Surface>
-            <div className="text-[13px] font-semibold">Quiz drill-down</div>
-            <div className="mt-3 divide-y divide-black/5 dark:divide-white/10">
-              <Row label="Subject" value="Mathematics" />
-              <Row label="Chapter" value="Fractions" />
-              <Row label="Section" value="Equivalent & comparing" />
-              <Row label="Sub-topic" value="Fractions as parts of a whole" />
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <div className="text-[13px] font-semibold">Quiz scope</div>
+                <div className="text-[12px] text-[#667085] dark:text-white/60">Combine subjects into one quiz, or keep it single-subject.</div>
+              </div>
+            </div>
+            <div className="mt-3">
+              <Segmented
+                options={['Single subject', 'Multi-subject']}
+                value={multiSubject ? 'Multi-subject' : 'Single subject'}
+                onChange={(value) => {
+                  const next = value === 'Multi-subject'
+                  setMultiSubject(next)
+                  if (!next) setSelectedSubjects((current) => current.slice(0, 1))
+                }}
+              />
             </div>
           </Surface>
+
+          <Surface>
+            <div className="text-[13px] font-semibold">{multiSubject ? 'Select subjects' : 'Subject'}</div>
+            <div className="mt-3 space-y-2">
+              {Object.keys(subjectCatalog).map((subject) => (
+                <SelectRow
+                  key={subject}
+                  label={subject}
+                  subtitle={`${Object.keys(subjectCatalog[subject]).length} chapters available`}
+                  active={selectedSubjects.includes(subject)}
+                  variant={multiSubject ? 'checkbox' : 'radio'}
+                  onClick={() => toggleSubject(subject)}
+                />
+              ))}
+            </div>
+          </Surface>
+
+          {selectedSubjects.map((subject) => (
+            <Surface key={subject}>
+              <div className="text-[13px] font-semibold">{subject} · Chapters</div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {Object.keys(subjectCatalog[subject]).map((chapter) => (
+                  <Chip
+                    key={chapter}
+                    label={chapter}
+                    active={(selectedChapters[subject] ?? []).includes(chapter)}
+                    onClick={() => toggleChapter(subject, chapter)}
+                  />
+                ))}
+              </div>
+
+              {(selectedChapters[subject] ?? []).map((chapter) => (
+                <div key={chapter} className="mt-4 border-t border-black/5 pt-3 dark:border-white/10">
+                  <div className="text-[12px] font-semibold text-[#475467] dark:text-white/70">{chapter} · Sections</div>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {Object.keys(subjectCatalog[subject][chapter]).map((section) => (
+                      <Chip
+                        key={section}
+                        label={section}
+                        active={(selectedSections[`${subject}::${chapter}`] ?? []).includes(section)}
+                        onClick={() => toggleSection(subject, chapter, section)}
+                      />
+                    ))}
+                  </div>
+
+                  {(selectedSections[`${subject}::${chapter}`] ?? []).map((section) => (
+                    <div key={section} className="mt-3 pl-2">
+                      <div className="text-[11px] uppercase tracking-[0.14em] text-[#98a2b3]">{section} · Sub-topics</div>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {subjectCatalog[subject][chapter][section].map((subtopic) => (
+                          <Chip
+                            key={subtopic}
+                            small
+                            label={subtopic}
+                            active={(selectedSubtopics[`${subject}::${chapter}::${section}`] ?? []).includes(subtopic)}
+                            onClick={() => toggleSubtopic(subject, chapter, section, subtopic)}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </Surface>
+          ))}
+
           <Surface>
             <div className="flex items-center justify-between gap-3">
               <div>
@@ -336,11 +556,11 @@ export function QuizJourneyWireframe({ stage = 'setup' }: { stage?: StageKey }) 
               <WandSparkles className="mt-0.5 h-5 w-5 text-[#2563eb] dark:text-[#7dd3fc]" />
               <div>
                 <div className="text-[13px] font-semibold">Generation brief</div>
-                <div className="mt-1 text-[12px] leading-5 text-[#475467] dark:text-white/70">Class 6 Math, Fractions, medium difficulty, 8-minute classroom check before today&apos;s practice period.</div>
+                <div className="mt-1 text-[12px] leading-5 text-[#475467] dark:text-white/70">{briefText}</div>
               </div>
             </div>
           </Surface>
-          <ActionButton onClick={() => setScreen('preview')}>Generate Quiz</ActionButton>
+          <ActionButton onClick={() => setScreen('preview')} disabled={selectedSubjects.length === 0 || totalSubtopics === 0}>Generate Quiz</ActionButton>
         </div>
       )}
 
