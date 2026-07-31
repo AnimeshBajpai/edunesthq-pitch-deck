@@ -33,7 +33,7 @@ export function GiscusComments() {
     <Card className="my-8">
       <CardHeader>
         <CardTitle>Discussion</CardTitle>
-        <CardDescription>Use Giscus for async review once the repository owner completes the one-time GitHub Discussions setup.</CardDescription>
+        <CardDescription>Threaded review powered by GitHub Discussions — sign in with GitHub to comment.</CardDescription>
       </CardHeader>
       <CardContent>
         {isConfigured ? <div ref={ref} /> : <div className="rounded-2xl border border-dashed border-border p-4 text-sm leading-7 text-muted-foreground">Giscus is wired, but placeholder values remain in <code>src/config/giscus.ts</code>. Replace them after installing the Giscus GitHub App and enabling Discussions for this repository.</div>}

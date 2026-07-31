@@ -1,8 +1,8 @@
 export const giscusConfig = {
-  repo: 'OWNER/REPOSITORY',
-  repoId: 'REPLACE_ME',
-  category: 'Product Bible Reviews',
-  categoryId: 'REPLACE_ME',
+  repo: 'AnimeshBajpai/edunesthq-pitch-deck',
+  repoId: 'R_kgDOTloTyg',
+  category: 'General',
+  categoryId: 'DIC_kwDOTloTys4DCZfO',
   mapping: 'pathname',
   strict: '0',
   reactionsEnabled: '1',

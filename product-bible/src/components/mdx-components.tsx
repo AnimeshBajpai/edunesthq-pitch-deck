@@ -13,6 +13,7 @@ import { Changelog } from '@/components/Changelog'
 import { DashboardMetricTable } from '@/components/DashboardMetricTable'
 import { ParentDigestMockup, PrincipalDashboardMockup, PaperCaptureMockup, RevisionPackMockup, AssessmentWorkspaceMockup, WorkflowStrip, CollaborationMockup } from '@/components/mockups/ProductMockups'
 import { QuizJourneyWireframe } from '@/components/wireframes/QuizJourneyWireframe'
+import { AiAssistantJourneyWireframe } from '@/components/wireframes/AiAssistantJourneyWireframe'
 import { StageCarousel } from '@/components/StageCarousel'
 import { usePageContent } from '@/components/page-context'
 import { slugify } from '@/lib/utils'
@@ -70,6 +71,7 @@ export const mdxComponents = {
   WorkflowStrip,
   CollaborationMockup,
   QuizJourneyWireframe,
+  AiAssistantJourneyWireframe,
   StageCarousel,
   Badge,
   Panel: ({ children }: { children: ReactNode }) => <Card className="my-6 p-6">{children}</Card>,

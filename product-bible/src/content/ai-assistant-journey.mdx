@@ -1,0 +1,101 @@
+This page walks through the same kind of end-to-end loop as the quiz journey, but for a different surface: <strong>parents, teachers, and school leaders asking the AI assistant questions on WhatsApp</strong>, and getting answers that are correct for their role &mdash; not just correct in general.
+
+The core question this stage-set is designed to test: <strong>can one assistant serve every role in the school, while a fine-grained access control (FGA) layer guarantees nobody ever sees data they shouldn&apos;t &mdash; and can we show that boundary as clearly as we show the feature itself?</strong>
+
+<StageCarousel>
+  <StageCarousel.Step title="Stage 1 · A parent asks a plain-language question on WhatsApp">
+    <Panel>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start">
+        <div>
+          <p className="!mt-0"><strong>It&apos;s a Tuesday morning.</strong> Priya Mehta doesn&apos;t open the app &mdash; she just messages the school&apos;s WhatsApp number the way she&apos;d message a person: &ldquo;When is the next exam scheduled?&rdquo;</p>
+          <p>There is no menu to navigate and no form to fill in. The assistant reads the question, resolves who is asking, and checks what that identity is allowed to see <em>before</em> it drafts anything &mdash; access control runs first, not as an afterthought on the answer.</p>
+        </div>
+        <AiAssistantJourneyWireframe stage="ask" />
+      </div>
+    </Panel>
+  </StageCarousel.Step>
+
+  <StageCarousel.Step title="Stage 2 · Multiple kids on one account? The assistant asks, it doesn't guess">
+    <Panel>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start">
+        <div>
+          <p className="!mt-0">Priya has two children at the school. A vague question like &ldquo;the next exam&rdquo; is genuinely ambiguous, so the assistant pauses and offers a quick pick: <strong>Aarav</strong> or <strong>Diya</strong>.</p>
+          <p>This is a small UX choice with a real access-control purpose: the assistant only ever offers the children actually linked to <em>this</em> parent account. It cannot resolve, and will not suggest, a student outside that relationship.</p>
+        </div>
+        <AiAssistantJourneyWireframe stage="clarify" />
+      </div>
+    </Panel>
+  </StageCarousel.Step>
+
+  <StageCarousel.Step title="Stage 3 · The answer arrives with a deeplink straight into the app">
+    <Panel>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start">
+        <div>
+          <p className="!mt-0">Once Aarav is selected, the assistant answers directly in the chat &mdash; exam, date, room &mdash; and attaches a <strong>deeplink card</strong> that opens the exact screen in the app for anyone who wants more detail.</p>
+          <p>WhatsApp is the low-friction entry point; the app is where depth lives. A follow-up question (&ldquo;what should he revise?&rdquo;) keeps the same conversational thread and again resolves only against Aarav&apos;s own data.</p>
+        </div>
+        <AiAssistantJourneyWireframe stage="answer" />
+      </div>
+    </Panel>
+  </StageCarousel.Step>
+
+  <StageCarousel.Step title="Stage 4 · Same assistant, a teacher's question, a different data scope">
+    <Panel>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start">
+        <div>
+          <p className="!mt-0">Ms. Sharma messages the same assistant number, but she is authenticated as a <strong>teacher</strong>, not a parent. Her questions are naturally class-level: submission rates, weak concepts, who scored low &mdash; and the answers reflect her <strong>assigned class only</strong>.</p>
+          <p>Tap <strong>Try another teacher question</strong> to see the assistant answer several different class-scoped asks with the same underlying guardrail.</p>
+        </div>
+        <AiAssistantJourneyWireframe stage="teacher" />
+      </div>
+    </Panel>
+  </StageCarousel.Step>
+
+  <StageCarousel.Step title="Stage 5 · A principal's questions reasonably span every class">
+    <Panel>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start">
+        <div>
+          <p className="!mt-0">Dr. Kapoor, the principal, asks a broader question: which classes need intervention this week? That view is legitimately cross-class &mdash; the assistant widens its scope to match the role, without widening it for anyone else.</p>
+          <p>Access isn&apos;t one fixed ceiling for the whole product. It is a policy that expands and contracts correctly per relationship: parent → child, teacher → class, principal → school.</p>
+        </div>
+        <AiAssistantJourneyWireframe stage="principal" />
+      </div>
+    </Panel>
+  </StageCarousel.Step>
+
+  <StageCarousel.Step title="Stage 6 · An out-of-scope ask is declined safely, not guessed at">
+    <Panel>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start">
+        <div>
+          <p className="!mt-0">This is the stage that matters most for trust. When a parent asks what other children scored, or a teacher asks about a class they don&apos;t teach, the assistant does not approximate an answer &mdash; it declines clearly and offers a scoped alternative instead.</p>
+          <p>Tap <strong>Try another blocked example</strong> to see a second case. The decline is a designed, first-class product state, not an error screen.</p>
+        </div>
+        <AiAssistantJourneyWireframe stage="denied" />
+      </div>
+    </Panel>
+  </StageCarousel.Step>
+
+  <StageCarousel.Step title="Stage 7 · Behind the scenes: one access policy, enforced everywhere">
+    <Panel>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start">
+        <div>
+          <p className="!mt-0">All of the previous stages are driven by one underlying policy matrix: which data categories each role can see, and at what scope. Tap a row to expand its reasoning.</p>
+          <p>The critical detail is where this lives: it is enforced <strong>server-side, on every data fetch the assistant makes</strong> &mdash; not as a client-side filter, and not as instructions the assistant could be talked out of.</p>
+        </div>
+        <AiAssistantJourneyWireframe stage="policy" />
+      </div>
+    </Panel>
+  </StageCarousel.Step>
+
+  <StageCarousel.Step title="Stage 8 · Every question, answered or blocked, is logged &mdash; and the loop closes">
+    <Panel>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_372px] lg:items-start">
+        <div>
+          <p className="!mt-0">Finally, every exchange is recorded: who asked, what scope was resolved, and whether the assistant answered or declined. Filter by role to see the pattern &mdash; parents ask about their own child, teachers about their class, and blocked attempts are visible, not hidden.</p>
+          <p>This closes the loop the same way the quiz journey does: a simple, natural request on WhatsApp turns into a fast answer with an app deeplink, bounded the whole way through by an access model the school can actually trust.</p>
+        </div>
+        <AiAssistantJourneyWireframe stage="audit" />
+      </div>
+    </Panel>
+  </StageCarousel.Step>
+</StageCarousel>
