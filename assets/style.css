@@ -314,3 +314,337 @@ table.impact td.after { color: var(--enq-green); font-weight: 700; }
 
 .reveal .progress { color: var(--enq-blue); }
 .reveal .slide-number { color: var(--enq-muted); }
+
+/* ===================== VISUAL STORY SYSTEM ===================== */
+
+/* Full-bleed scene slides (cold open / mirrored after / close) */
+.reveal .slides section.scene {
+  padding: 0;
+  background: #000;
+  overflow: hidden;
+  justify-content: flex-end;
+}
+.scene-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.scene-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6,10,20,0.15) 0%, rgba(6,10,20,0.55) 55%, rgba(6,10,20,0.92) 100%);
+  z-index: 1;
+}
+.scene-veil.tone-warm {
+  background: linear-gradient(180deg, rgba(10,20,15,0.1) 0%, rgba(8,20,16,0.5) 55%, rgba(6,16,12,0.9) 100%);
+}
+.scene-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 1.4em 1em 1.4em;
+  width: 100%;
+  box-sizing: border-box;
+}
+.scene-persona {
+  display: inline-block;
+  font-size: 0.42em;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--enq-navy);
+  background: var(--enq-gold);
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 0.5em;
+}
+.scene-persona.after { background: var(--enq-green); }
+.scene-line {
+  font-size: 1.5em;
+  font-weight: 800;
+  color: #fff;
+  max-width: 900px;
+  line-height: 1.25;
+  text-shadow: 0 4px 24px rgba(0,0,0,0.6);
+  margin: 0 0 0.2em 0;
+}
+.scene-sub {
+  font-size: 0.62em;
+  color: #dfe4f2;
+  max-width: 760px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+.scene-tag {
+  position: absolute;
+  z-index: 2;
+  top: 0.6em;
+  left: 1.4em;
+  font-size: 0.38em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--enq-muted);
+  font-weight: 700;
+}
+
+/* Leaky pipeline diagram (Act 2 — name the problem) */
+.pipeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-left: 6px solid var(--enq-red);
+  margin-top: 0.6em;
+}
+.pipe-row {
+  display: grid;
+  grid-template-columns: 200px 1fr 30px;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.4em 0 0.4em 1em;
+  border-bottom: 1px dashed var(--enq-card-border);
+  position: relative;
+}
+.pipe-row:last-child { border-bottom: none; }
+.pipe-step { font-size: 0.5em; font-weight: 800; color: #fff; }
+.pipe-desc { font-size: 0.46em; color: var(--enq-muted); }
+.pipe-leak {
+  font-size: 1em;
+  color: var(--enq-red);
+  animation: drip 1.8s ease-in-out infinite;
+}
+@keyframes drip {
+  0%, 100% { transform: translateY(0); opacity: 0.55; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+/* Unified hub diagram (Act 3 — the turn) */
+.hub-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  margin-top: 0.8em;
+  flex-wrap: wrap;
+}
+.hub-node {
+  background: var(--enq-card);
+  border: 1px solid var(--enq-card-border);
+  border-radius: 10px;
+  padding: 0.5em 0.8em;
+  font-size: 0.48em;
+  font-weight: 700;
+  color: var(--enq-ink);
+  text-align: center;
+}
+.hub-arrow { color: var(--enq-green); font-size: 0.9em; }
+.hub-center {
+  background: linear-gradient(135deg, var(--enq-blue) 0%, #1b3f9e 100%);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 14px;
+  padding: 0.7em 1.1em;
+  font-size: 0.6em;
+  font-weight: 800;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(47,107,255,0.35);
+}
+
+/* Persona "after" mini-cards under mirrored scenes */
+.after-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  background: rgba(34,197,94,0.14);
+  border: 1px solid rgba(34,197,94,0.4);
+  color: var(--enq-green);
+  font-size: 0.46em;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-top: 0.6em;
+}
+
+/* WhatsApp-style AI mockup */
+.phone-frame {
+  width: 220px;
+  border-radius: 24px;
+  background: #111a2e;
+  border: 5px solid #05070d;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.55);
+  padding: 8px;
+  margin: 0 auto;
+}
+.phone-screen {
+  background: #e8ded1;
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+.wa-header {
+  background: #1f8267;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 8px 10px;
+}
+.wa-body { padding: 8px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.wa-bubble {
+  max-width: 84%;
+  font-size: 9.5px;
+  line-height: 1.35;
+  padding: 6px 9px;
+  border-radius: 9px;
+}
+.wa-in { align-self: flex-start; background: #fff; color: #1a1a1a; border-top-left-radius: 2px; }
+.wa-out { align-self: flex-end; background: #d9fdd3; color: #1a1a1a; border-top-right-radius: 2px; }
+.wa-lock {
+  align-self: center;
+  font-size: 9px;
+  color: #6b7a70;
+  background: rgba(255,255,255,0.6);
+  padding: 4px 8px;
+  border-radius: 8px;
+  margin-top: 2px;
+}
+
+/* Business-case flow chain */
+.flow-chain {
+  display: flex;
+  align-items: stretch;
+  gap: 0.4em;
+  margin-top: 0.5em;
+  flex-wrap: wrap;
+}
+.flow-node {
+  flex: 1;
+  min-width: 150px;
+  background: var(--enq-card);
+  border: 1px solid var(--enq-card-border);
+  border-radius: 12px;
+  padding: 0.5em 0.6em;
+}
+.flow-node .fn-num { font-size: 0.38em; color: var(--enq-gold); font-weight: 800; letter-spacing: 0.08em; }
+.flow-node h5 { font-size: 0.5em; color: #fff; margin: 0.2em 0; }
+.flow-node p { font-size: 0.4em; color: var(--enq-muted); margin: 0; }
+.flow-sep { align-self: center; color: var(--enq-blue-2); font-size: 0.9em; }
+
+/* De-risk grid */
+.risk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8em;
+  margin-top: 0.6em;
+}
+.risk-card {
+  background: var(--enq-card);
+  border: 1px solid var(--enq-card-border);
+  border-radius: 12px;
+  padding: 0.7em 0.9em;
+}
+.risk-card .ri { font-size: 1.1em; margin-bottom: 0.15em; }
+.risk-card h5 { font-size: 0.58em; color: #fff; margin: 0 0 0.2em 0; }
+.risk-card p { font-size: 0.46em; color: var(--enq-muted); margin: 0; }
+
+.invented-note {
+  font-size: 0.32em;
+  color: var(--enq-muted);
+  opacity: 0.7;
+  margin-top: 0.8em;
+}
+
+/* Cropped background scenes (sourced from combined before/after graphics) */
+.scene-bg-crop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+.scene-bg-crop.crop-left { background-position: left center; }
+.scene-bg-crop.crop-right { background-position: right center; }
+
+/* Combined "everyone, happier" payoff collage (2x2 grid of after-state images) */
+.happy-collage {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5em;
+  flex: 1;
+  min-height: 0;
+}
+.hc-tile {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--enq-card-border);
+  min-height: 0;
+}
+.hc-tile-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.hc-tile-img.hc-crop-right {
+  background-size: 200% 100%;
+  background-position: right center;
+}
+.hc-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(4,8,18,0.85) 0%, rgba(4,8,18,0.15) 45%, rgba(4,8,18,0) 65%);
+}
+.hc-tag {
+  position: absolute;
+  left: 0.4em;
+  bottom: 0.35em;
+  z-index: 2;
+  font-size: 0.36em;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(34,197,94,0.9);
+  padding: 0.25em 0.55em;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+/* Principal persona toggle on title slide */
+.persona-toggle {
+  margin-top: 1.6em;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  flex-wrap: wrap;
+}
+.persona-toggle .pt-label {
+  font-size: 0.42em;
+  color: var(--enq-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+.pt-btn {
+  font-family: inherit;
+  font-size: 0.48em;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--enq-card-border);
+  background: var(--enq-card);
+  color: var(--enq-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pt-btn:hover { border-color: var(--enq-blue-2); color: var(--enq-ink); }
+.pt-btn.active {
+  background: rgba(47,107,255,0.18);
+  border-color: var(--enq-blue-2);
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(47,107,255,0.4);
+}
